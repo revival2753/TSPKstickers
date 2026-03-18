@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>стикеры и талисман</title>
+    <meta name="color-scheme" content="dark" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Rubik:wght@400;600;800&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <div class="bg" aria-hidden="true">
+      <div class="bg__vignette"></div>
+      <div class="bg__sparkles"></div>
+      <div class="bg__waves"></div>
+    </div>
+
+    <header class="topbar">
+      <div class="topbar__inner">
+        <div class="brand">
+          <div class="brand__text">
+            <div class="brand__title">Стикеры ТСПК</div>
+          </div>
+        </div>
+        <nav class="nav">
+          <a class="nav__link" href="#gallery">Стикеры</a>
+          <a class="nav__link" href="#mascot">Талисман</a>
+          <button class="btn btn--small" id="openFeedback" type="button">
+            Обратная связь
+          </button>
+        </nav>
+      </div>
+    </header>
+
+    <main class="page">
+      <section class="hero" aria-labelledby="heroTitle">
+        <div class="hero__grid">
+          <div class="hero__left">
+            <div class="pill">
+              Талисман‑помощник на сайте
+            </div>
+            <h1 class="hero__title" id="heroTitle">
+              Робо‑ТСПК: подсказки, фразы и попап, если пользователь «залип».
+            </h1>
+            <p class="hero__lead">
+              Пример для колледжа: персонаж появляется сбоку как вспомогательный
+              элемент, а при долгом бездействии предлагает подсказку или форму
+              обратной связи.
+            </p>
+          </div>
+
+          <div class="hero__right" aria-hidden="true">
+            <div class="showcase">
+              <div class="showcase__ring"></div>
+              <div class="showcase__card">
+                <div class="showcase__art">
+                  <img
+                    class="sticker"
+                    src="./robot-8.png"
+                    alt=""
+                    loading="eager"
+                    decoding="async"
+                  />
+                </div>
+              </div>
+              <div class="showcase__float showcase__float--a">
+                <img class="sticker" src="./robot-5.png" alt="" />
+              </div>
+              <div class="showcase__float showcase__float--b">
+                <img class="sticker" src="./robot-7.png" alt="" />
+              </div>
+              <div class="showcase__float showcase__float--c">
+                <img class="sticker" src="./robot-10.png" alt="" />
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="section" id="gallery" aria-labelledby="galleryTitle">
+        <div class="section__head">
+          <h2 class="section__title" id="galleryTitle">Галерея стикеров</h2>
+        </div>
+        <div class="grid" id="stickerGrid" aria-live="polite"></div>
+      </section>
+
+      <section class="section" id="mascot" aria-labelledby="mascotTitle">
+        <div class="section__head">
+          <h2 class="section__title" id="mascotTitle">Как талисман работает</h2>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <h3 class="card__title">Подсказки по контексту</h3>
+            <p class="card__text">
+              Например, «Нажми на стикер — открою карточку» или «Хочешь быстро
+              связаться?».
+            </p>
+          </article>
+          <article class="card">
+            <h3 class="card__title">Реакция на бездействие</h3>
+            <p class="card__text">
+              Таймер бездействия: после 20 секунд показывается pop‑up с формой
+              обратной связи (или любой инфо‑блок).
+            </p>
+          </article>
+        </div>
+      </section>
+
+      <footer class="footer">
+        <div class="footer__inner">
+          <div class="footer__left">
+            <div class="footer__title">Робот-ТСПК</div>
+          </div>
+          <div class="footer__right">
+          </div>
+        </div>
+      </footer>
+    </main>
+
+    <!-- Mascot assistant -->
+    <aside class="mascot" id="mascotWidget" aria-label="Талисман-помощник">
+      <div class="bubble" id="mascotBubble" role="status" aria-live="polite">
+        <div class="bubble__title">Подсказка</div>
+        <div class="bubble__text" id="bubbleText">Жми на стикеры — открою карточку.</div>
+        <div class="bubble__actions">
+          <button class="chip" id="bubbleNext" type="button">Ещё</button>
+          <button class="chip chip--ghost" id="bubbleClose" type="button">
+            Скрыть
+          </button>
+        </div>
+      </div>
+      <button class="mascot__fab" id="mascotFab" type="button" aria-label="Открыть подсказку">
+        <span class="mascot__glow" aria-hidden="true"></span>
+        <img class="mascot__img" src="./robot-9.png" alt="" />
+      </button>
+    </aside>
+
+    <!-- Modal: sticker viewer -->
+    <div class="modal" id="stickerModal" aria-hidden="true">
+      <div class="modal__backdrop" data-close="true"></div>
+      <div class="modal__dialog" role="dialog" aria-modal="true" aria-label="Просмотр стикера">
+        <button class="modal__close" type="button" aria-label="Закрыть" data-close="true">
+          ✕
+        </button>
+        <div class="modal__content">
+          <div class="modal__media">
+            <img id="modalImg" class="modal__img" alt="" />
+          </div>
+          <div class="modal__meta">
+            <div class="modal__title" id="modalTitle">Стикер</div>
+            <div class="modal__desc" id="modalDesc">Можно использовать в интерфейсе как
+              эмоциональный акцент.
+            </div>
+            <div class="modal__actions">
+              <button class="btn btn--ghost" id="modalPrev" type="button">←</button>
+              <button class="btn" id="modalNext" type="button">→</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- Modal: idle feedback -->
+    <div class="modal" id="feedbackModal" aria-hidden="true">
+      <div class="modal__backdrop" data-close="true"></div>
+      <div class="modal__dialog modal__dialog--narrow" role="dialog" aria-modal="true" aria-label="Обратная связь">
+        <button class="modal__close" type="button" aria-label="Закрыть" data-close="true">
+          ✕
+        </button>
+        <div class="modal__header">
+          <div class="modal__headerBadge" aria-hidden="true">!</div>
+          <div>
+            <div class="modal__title">Похоже, ты задумался</div>
+            <div class="modal__desc">
+              Нужна подсказка или хочешь оставить отзыв?
+            </div>
+          </div>
+        </div>
+        <form class="form" id="feedbackForm">
+          <label class="field">
+            <span class="field__label">Имя</span>
+            <input class="field__input" name="name" autocomplete="name" placeholder="Ваше имя" />
+          </label>
+          <label class="field">
+            <span class="field__label">Сообщение</span>
+            <textarea
+              class="field__input field__input--area"
+              name="message"
+              rows="4"
+              placeholder="Напиши, что улучшить или какие стикеры добавить…"
+              required
+            ></textarea>
+          </label>
+          <div class="form__row">
+            <button class="btn" type="submit">Отправить</button>
+            <button class="btn btn--ghost" type="button" id="closeFeedback">
+              Не сейчас
+            </button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script src="./app.js"></script>
+  </body>
+</html>
